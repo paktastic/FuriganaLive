@@ -1,7 +1,7 @@
 # Furigana Live
 
 Shows furigana over any kanji on your screen, live: web pages, images, games, videos, manga.
-Everything runs on your PC. No screenshots leave it.
+Everything runs on your PC.
 
 ## Download and start
 
