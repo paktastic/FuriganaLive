@@ -3,16 +3,25 @@
 Shows furigana over any kanji on your screen, live: web pages, images, games, videos, manga.
 Everything runs on your PC. No screenshots leave it.
 
-## Start
+## Download and start
 
-Open `dist\FuriganaLive\FuriganaLive.exe`. The settings open the first time. After that the app starts as a ふ
-button on the taskbar: click it for the settings, or right-click it and choose "Close window" to exit. Closing the
-settings window also exits; use Minimize to keep the app running. Turn on "Show in the Start menu" in the settings to
-find it like any other app.
+You need Windows 10 (version 2004 or later) or Windows 11, 64-bit.
 
-The exe needs the `_internal` folder beside it, so move or copy the whole `dist\FuriganaLive` folder, not just the exe.
-After moving it, turn the Start menu and "Start with Windows" boxes off and on again.
+1. Download `FuriganaLive-...-windows.zip` from the
+   [Releases page](https://github.com/paktastic/FuriganaLive/releases).
+2. Right-click the zip and choose **Extract All**. The app does not run from inside the zip.
+3. Open `FuriganaLive.exe`.
 
+Windows may show "Windows protected your PC", because the app is not signed by a registered publisher. If you downloaded
+it from the page above, choose **More info**, then **Run anyway**.
+
+The settings open the first time. After that the app starts as a ふ button on the taskbar: click it for the settings, or
+right-click it and choose "Close window" to exit. Closing the settings window also exits; use Minimize to keep the app
+running. Turn on "Show in the Start menu" in the settings to find it like any other app.
+
+The exe needs the `_internal` folder beside it, so move the whole folder, not just the exe. After moving it, turn the
+Start menu and "Start with Windows" boxes off and on again. To uninstall, turn those two off, then delete the folder and
+`%USERPROFILE%\.furigana-overlay`.
 | Shortcut | Does |
 | --- | --- |
 | Ctrl+Alt+F | Show or hide the furigana |
@@ -41,7 +50,7 @@ The shortcuts can be changed in the settings. Clicks go straight through the ove
 
 - `start.bat` runs the app from the source. It sets up Python on the first run and needs
   [uv](https://docs.astral.sh/uv/) and an internet connection for that.
-- `build.bat` builds the exe and checks that it can read a test picture.
+- `build.bat` builds `dist\FuriganaLive\FuriganaLive.exe`, checks that it can read a test picture, and zips it.
 - Tests: `%USERPROFILE%\.furigana-overlay\venv\Scripts\python.exe -X utf8 -m unittest`
 
 | File in `furigana_overlay` | Does |
@@ -53,3 +62,9 @@ The shortcuts can be changed in the settings. Clicks go straight through the ove
 | `overlay.py` | Draws the furigana, the region picker and the icon |
 | `settings.py`, `settings_window.py` | Saved settings and their window |
 | `hotkeys.py` | System-wide shortcuts |
+
+## License
+
+The code is under the [MIT License](LICENSE). The download also contains other people's software, such as Qt (LGPL), the
+PP-OCRv6 models (Apache 2.0) and the UniDic dictionary (BSD). Their licenses are in `THIRD_PARTY_NOTICES.txt` and the
+`licenses` folder of the download.
