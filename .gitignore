@@ -1,0 +1,8 @@
+# Built app
+build/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
